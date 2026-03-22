@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --serif: 'Playfair Display', Georgia, serif;
+  --mono: 'Space Mono', 'Courier New', monospace;
+  --y: #d4f53c;
+  --bg: #080808;
+  --bg2: #0c0c0c;
+  --bg3: #090909;
+  --border: #1c1c1c;
+  --border2: #1a1a1a;
+  --muted: #555;
+  --muted2: #444;
+  --muted3: #383838;
+  --text: #fff;
+  --text2: #ccc;
+  --text3: #bbb;
+  --red: #ef4444;
+  --green: #3cf58c;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: var(--y); border-radius: 2px; }
+
+/* Keyframes */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+@keyframes ping {
+  0%   { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes flicker {
+  0%, 88%, 92%, 97%, 100% { opacity: 1; }
+  90%  { opacity: 0.25; }
+  95%  { opacity: 0.65; }
+}
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes toastOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(16px) scale(0.96); }
+}
+@keyframes barFill {
+  from { width: 0%; }
+  to   { width: var(--target); }
+}
+@keyframes progressPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+/* Reusable utility classes */
+.fade-up { animation: fadeUp 0.6s ease both; }
+.fade-up-1 { animation: fadeUp 0.6s 0.1s ease both; opacity: 0; }
+.fade-up-2 { animation: fadeUp 0.6s 0.2s ease both; opacity: 0; }
+.fade-up-3 { animation: fadeUp 0.6s 0.3s ease both; opacity: 0; }
+
+textarea:focus { outline: none; }
+input:focus    { outline: none; }
+a { text-decoration: none; }
+button { font-family: var(--mono); }
